@@ -21,7 +21,6 @@ for line in ASSET_LIST.read_text(encoding="utf-8").splitlines():
     if not source.is_dir():
         raise Exception(f"Asset folder not found: {source}")
 
-    separator = ";" if os.name == "nt" else ":"
-    args.append(f"--add-data={source}{separator}{folder}")
+    args.append(f"--add-data={source}{os.pathsep}{folder}")
 
 PyInstaller.__main__.run(args)
